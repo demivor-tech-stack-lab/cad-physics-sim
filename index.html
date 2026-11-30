@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mechanical CAD & Physics Simulation Portfolio</title>
+
+  <!-- Syntax highlighting cho code Python -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+  />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Header */
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    /* Project Card */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-header h2 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--text);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .btn-link:hover {
+      opacity: 0.9;
+    }
+
+    /* Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .metric-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Visual Grid: 3D + Simulation Video + 2D Drawing */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .media-panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .media-title {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .media-body {
+      padding: 12px;
+    }
+
+    .embed-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 65%;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .embed-wrapper iframe,
+    .embed-wrapper video,
+    .media-body img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+
+    .drawing-box {
+      position: relative;
+      width: 100%;
+      padding-top: 65%;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .drawing-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .caption {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Code Section */
+    .code-section h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    pre[class*="language-"] {
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Giới thiệu ngắn gọn -->
+    <header class="hero">
+      <span class="badge">Mechanical CAD • Physics Simulation • Sim-to-Real</span>
+      <h1>Minh Tâm — Engineering & Simulation Portfolio</h1>
+      <p class="subtitle">
+        Thiết kế cơ khí 2D/3D (AutoCAD, SolidWorks), xuất cấu trúc robot chuẩn URDF/MJCF,
+        hiệu chỉnh thông số vật lý và kiểm định sai số mô phỏng – thực tế bằng Python.
+      </p>
+      <div class="tags">
+        <span class="tag">SolidWorks</span>
+        <span class="tag">AutoCAD (2D / GD&amp;T)</span>
+        <span class="tag">URDF / MJCF</span>
+        <span class="tag">PyBullet</span>
+        <span class="tag">Python / NumPy</span>
+        <span class="tag">Git / GitHub</span>
+      </div>
+    </header>
+
+    <!-- Dự án mẫu 1 -->
+    <section class="project-card">
+      <div class="project-header">
+        <div>
+          <h2>01. Mô hình Cơ cấu / Robot &amp; Hiệu chỉnh Vật lý</h2>
+          <p class="project-desc">
+            Dựng hình lắp ráp trên SolidWorks, xuất URDF kèm thông số quán tính và chạy thử nghiệm trong PyBullet.
+          </p>
+        </div>
+        <a class="btn-link" href="https://github.com/YOUR_USERNAME/YOUR_REPO" target="_blank" rel="noopener">
+          Xem Repo &amp; File CAD
+        </a>
+      </div>
+
+      <!-- Chỉ số tóm tắt -->
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="metric-value">240 Hz</div>
+          <div class="metric-label">Tần số bước mô phỏng (Physics Step)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">URDF + STL</div>
+          <div class="metric-label">Cấu trúc khớp &amp; khối lượng/quán tính</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">Sim vs. Real</div>
+          <div class="metric-label">Đối chiếu quỹ đạo &amp; sai số thông số</div>
+        </div>
+      </div>
+
+      <!-- 3 khung trực quan: Sketchfab 3D, Video mô phỏng, Bản vẽ 2D -->
+      <div class="media-grid">
+        <!-- 1. Sketchfab 3D Embed -->
+        <div class="media-panel">
+          <div class="media-title">Mô hình 3D tương tác (Sketchfab)</div>
+          <div class="media-body">
+            <div class="embed-wrapper">
+              <!-- Thay src bằng link embed từ Sketchfab (dạng https://sketchfab.com/models/<ID>/embed) -->
+              <iframe
+                title="Sketchfab 3D Model"
+                src="https://sketchfab.com/models/7w7p8y2b5a4c4b9e9f8a7b6c5d4e3f2a/embed"
+                allow="autoplay; fullscreen; xr-spatial-tracking"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="caption">Xoay, phóng to và kiểm tra kết cấu cụm chi tiết trực tiếp trên trình duyệt.</p>
+          </div>
+        </div>
+
+        <!-- 2. Video mô phỏng -->
+        <div class="media-panel">
+          <div class="media-title">Video chạy mô phỏng (PyBullet / Motion)</div>
+          <div class="media-body">
+            <div class="embed-wrapper">
+              <!-- Có thể đổi thành thẻ <video controls autoplay loop muted> trỏ tới file mp4/webm trong repo hoặc link video -->
+              <video controls autoplay loop muted playsinline>
+                <source src="./assets/simulation-demo.mp4" type="video/mp4" />
+                Trình duyệt của bạn không hỗ trợ phát video trực tiếp.
+              </video>
+            </div>
+            <p class="caption">Kiểm tra chuyển động khớp, giới hạn hành trình và va chạm trong môi trường vật lý.</p>
+          </div>
+        </div>
+
+        <!-- 3. Ảnh bản vẽ kỹ thuật 2D -->
+        <div class="media-panel">
+          <div class="media-title">Bản vẽ kỹ thuật 2D (AutoCAD / Drawing)</div>
+          <div class="media-body">
+            <div class="drawing-box">
+              <!-- Thay bằng đường dẫn ảnh bản vẽ PNG/JPG xuất từ AutoCAD hoặc SolidWorks Drawing -->
+              <img src="./assets/technical-drawing.png" alt="Bản vẽ kỹ thuật 2D" />
+            </div>
+            <p class="caption">Bản vẽ chiếu, kích thước và dung sai lắp ghép phục vụ đối chiếu kết cấu.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Đoạn code Python mẫu -->
+      <div class="code-section">
+        <h3>Đoạn mã Python nạp URDF &amp; điều chỉnh thông số thử nghiệm</h3>
+        <pre><code class="language-python">import time
+import pybullet as p
+import pybullet_data
+
+p.connect(p.GUI)
+p.setAdditionalSearchPath(pybullet_data.getDataPath())
+p.setGravity(0, 0, -9.81)
+p.setTimeStep(1.0 / 240.0)
+
+plane_id = p.loadURDF("plane.urdf")
+robot_id = p.loadURDF("assets/robot.urdf", basePosition=[0, 0, 0.05], useFixedBase=True)
+
+# Hiệu chỉnh thông số động lực học khớp (ví dụ damping / lực tối đa)
+joint_index = 1
+target_angle = 0.65
+max_force = 80.0
+
+for _ in range(1000):
+    p.setJointMotorControl2(
+        bodyIndex=robot_id,
+        jointIndex=joint_index,
+        controlMode=p.POSITION_CONTROL,
+        targetPosition=target_angle,
+        force=max_force,
+    )
+    p.stepSimulation()
+    time.sleep(1.0 / 240.0)
+
+p.disconnect()
+</code></pre>
+      </div>
+    </section>
+  </div>
+
+  <!-- Syntax highlighting JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>
